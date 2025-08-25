@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Онлайн Магазин</title>
+  <style>
+    :root {
+      --bg-dark: #2f2f2f;
+      --bg-darker: #262626;
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #111827;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --radius: 14px;
+      --shadow: 0 10px 20px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--bg-darker);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: .3px;
+    }
+
+    .nav {
+      background: var(--bg-dark);
+      color: #e5e7eb;
+    }
+    .nav .container {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .nav a {
+      display: inline-block;
+      padding: 14px 10px;
+      color: #e5e7eb;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: .2s ease;
+      font-weight: 600;
+    }
+    .nav a:hover { color: #fff; border-color: #fff2; }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    main { flex: 1; }
+
+    /* Section */
+    .section-title {
+      margin: 28px 0 16px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* Products grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1200px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .card h3 {
+      margin: 6px 0 12px;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+    .card p.desc { margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
+    .card .price { margin: 6px 0 14px; font-weight: 800; color: var(--success); }
+    .card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin: 8px 0 4px;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,.1));
+    }
+    .card button {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: .2px;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 6px 14px rgba(17,24,39,.18);
+    }
+    .card button:hover { background: #0b1220; }
+    .card button:active { transform: translateY(1px); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: #d1d5db;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="topbar">Онлайн Магазин</div>
+    <nav class="nav">
+      <div class="container">
+        <a href="#">Главная</a>
+        <a href="#">Категории</a>
+        <a href="#">Корзина</a>
+        <a href="#">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+    <h2 class="section-title">Популярные товары</h2>
+
+    <section class="grid">
+      <!-- Product card sample (как на скриншоте) -->
+      <article class="card">
+        <h3>PYTHON 76</h3>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python logo" />
+        <p class="desc">sdsd</p>
+        <div class="price">434.00 $</div>
+        <button type="button">В корзину</button>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Онлайн Магазин. Все права защищены.
+  </footer>
+</body>
+</html>
